@@ -16,7 +16,7 @@ Repository นี้เป็นที่เก็บงานของผมใ
 |---|---|---|
 | ML-01 | Introduction | ⬜ |
 | ML-02 | Data Preprocessing | ⬜ |
-| ML-02 | Clustering (K-Means) | ✅ [ดูงาน](ML-02-Clustering/) |
+| ML-02 | Clustering (K-Means) |⬜|
 | ML-03 | Regression & Classification | ⬜ |
 | ML-04 | K-Nearest Neighbor | ⬜ |
 | ML-05 | Support Vector Machine | ⬜ |
