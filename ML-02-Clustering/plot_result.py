@@ -1,4 +1,3 @@
-"""สร้างกราฟผล clustering"""
 from pathlib import Path
 
 import matplotlib
@@ -55,7 +54,6 @@ def plot_tuning(tune_df):
 
 
 def plot_cluster_profile(df, labels, features):
-    """ค่าเฉลี่ยของแต่ละฟีเจอร์ในแต่ละกลุ่ม (z-score) เพื่อดูว่ากลุ่มต่างกันตรงไหน"""
     import pandas as pd
 
     z = (df[features] - df[features].mean()) / df[features].std()

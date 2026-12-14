@@ -1,4 +1,3 @@
-"""ปรับพารามิเตอร์ K-Means แล้วดูว่าผลเปลี่ยนไหม"""
 import itertools
 
 import pandas as pd
@@ -12,7 +11,6 @@ from preprocess import build_matrix, build_matrix_with_categories
 def tune(df, y_true):
     rows = []
 
-    # 1) ชนิด scaler x จำนวนกลุ่ม k
     for scaler, k in itertools.product(
         ["StandardScaler", "MinMaxScaler", "RobustScaler", "None"], [2, 3, 4, 5]
     ):
@@ -30,7 +28,6 @@ def tune(df, y_true):
             }
         )
 
-    # 2) init / n_init / algorithm (ใช้ StandardScaler, k=2 เทียบกับ Target)
     X = build_matrix(df, "StandardScaler")
     for init, n_init, algo in itertools.product(
         ["k-means++", "random"], [1, 10, 50], ["lloyd", "elkan"]
@@ -48,7 +45,6 @@ def tune(df, y_true):
             }
         )
 
-    # 3) เพิ่มฟีเจอร์เชิงกลุ่ม (one-hot)
     Xc = build_matrix_with_categories(df)
     for k in [2, 3]:
         _, lab = run_kmeans(Xc, k)

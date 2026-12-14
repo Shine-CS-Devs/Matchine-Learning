@@ -1,4 +1,3 @@
-"""K-Means และการเลือกจำนวนกลุ่ม k"""
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
@@ -21,7 +20,6 @@ def run_kmeans(X, k, n_init=10, init="k-means++", max_iter=300, algorithm="lloyd
 
 
 def scan_k(X, k_range=range(2, 11)):
-    """คำนวณ inertia (elbow) และ silhouette สำหรับแต่ละ k"""
     rows = []
     for k in k_range:
         model, labels = run_kmeans(X, k)

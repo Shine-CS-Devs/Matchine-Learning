@@ -1,4 +1,3 @@
-"""รันทั้งขั้นตอน: โหลด -> เตรียม -> เลือก k -> จัดกลุ่ม -> ประเมิน -> tuning -> กราฟ"""
 from pathlib import Path
 
 import pandas as pd
@@ -19,13 +18,11 @@ def main():
     X = build_matrix(df, "StandardScaler")
     print(f"rows={len(df)}  features={len(FEATURES)}")
 
-    # 1) เลือก k
     scan = scan_k(X)
     scan.to_csv(RESULT_DIR / "k_selection.csv", index=False)
     print(scan.round(4).to_string(index=False))
     plot_k_selection(scan)
 
-    # 2) จัดกลุ่มและประเมินที่ k = 2 (เทียบ Target) และ k = 3 (เทียบสถานะ 3 แบบ)
     rows = []
     for k in [2, 3]:
         model, labels = run_kmeans(X, k)
@@ -54,7 +51,6 @@ def main():
         RESULT_DIR / "cluster_assignments.csv", index=False
     )
 
-    # 3) tuning
     tdf = tune(df, df["Target"])
     tdf.to_csv(RESULT_DIR / "tuning_results.csv", index=False)
     plot_tuning(tdf)

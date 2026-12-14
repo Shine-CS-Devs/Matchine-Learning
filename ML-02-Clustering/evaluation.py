@@ -1,4 +1,3 @@
-"""ตัวชี้วัดคุณภาพ clustering ทั้งแบบภายใน (ไม่ใช้ป้าย) และแบบเทียบกับป้ายจริง"""
 import numpy as np
 from sklearn.metrics import (
     adjusted_rand_score,
@@ -32,6 +31,5 @@ def external_metrics(y_true, labels):
 
 
 def majority_baseline(y_true):
-    """Purity ที่ได้ถ้าเดาคลาสที่มากที่สุดทั้งหมด ใช้เทียบว่า Purity สูงแค่เพราะสัดส่วนคลาสหรือไม่"""
     _, counts = np.unique(y_true, return_counts=True)
     return counts.max() / counts.sum()

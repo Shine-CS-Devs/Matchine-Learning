@@ -1,4 +1,3 @@
-"""โหลดข้อมูล Mental Health Wearable และแตกคอลัมน์ที่เก็บเป็นข้อความให้เป็นตัวเลข"""
 import ast
 from pathlib import Path
 
@@ -13,11 +12,9 @@ PF_COLS = ["PF_1", "PF_2"]
 def load_data(path=DATA_PATH):
     df = pd.read_csv(path)
 
-    # EEG_Frequency_Bands เก็บเป็นข้อความ "[a, b, c, d]" -> 4 คอลัมน์
     eeg = df["EEG_Frequency_Bands"].apply(ast.literal_eval).apply(pd.Series)
     eeg.columns = EEG_COLS
 
-    # Preprocessed_Features เก็บเป็นข้อความ "(x, y)" -> 2 คอลัมน์
     pf = df["Preprocessed_Features"].apply(ast.literal_eval).apply(pd.Series)
     pf.columns = PF_COLS
 
