@@ -6,16 +6,16 @@
 
 | รายการ | ค่า |
 | --- | --- |
-| Dataset | `education_career_success.csv` |
+| Dataset | [Education & Career Success (Kaggle)](https://www.kaggle.com/datasets/adilshamim8/education-and-career-success) [1], ไฟล์ `education_career_success.csv` |
 | ขนาด | 400 นักศึกษา, 19 คอลัมน์, ไม่มีค่าว่าง, ไม่มีแถวซ้ำ |
 | ตัวแปรเฉลย (ใช้เทียบผลเท่านั้น) | `Current_Job_Level`: Mid 261, Entry 80, Senior 59 |
 | ตัดออก | `Student_ID` (ตัวระบุ), `Entrepreneurship` (ค่า "No" ทั้ง 400 แถว) |
 | Feature | 14 ตัวแปรตัวเลข: Age, High_School_GPA, SAT_Score, University_GPA, Internships_Completed, Projects_Completed, Certifications, Soft_Skills_Score, Networking_Score, Job_Offers, Starting_Salary, Career_Satisfaction, Years_to_Promotion, Work_Life_Balance |
 | ใช้อธิบาย cluster | `Gender`, `Field_of_Study` (ไม่ใช้เป็น feature) |
 | Scaling | StandardScaler (mean 0, std 1) |
-| Algorithm | K-Means, n_init=10, random_state=42 |
+| Algorithm | K-Means [2] (init k-means++ [3]), n_init=10, random_state=42, ใช้ scikit-learn [8] |
 | Models | k = 3 (เทียบ Entry / Mid / Senior) และ k = 2 (เปรียบเทียบ) |
-| การเลือก k | Elbow (inertia) + silhouette, k = 2–10 |
+| การเลือก k | Elbow (inertia) + silhouette [4], k = 2–10 |
 | Visualization | PCA 2D (PC1 + PC2 อธิบาย 94.6% ของความแปรปรวน) |
 
 ### ข้อสังเกตจากข้อมูล
@@ -48,6 +48,8 @@ clustering/
 |---|---|---:|---:|---:|---:|---:|
 | K-Means, k = 3 | Job level (3 ระดับ) | 0.459 | 0.755 | **0.558** | **0.687** | **0.853** |
 | K-Means, k = 2 | Job level (3 ระดับ) | **0.487** | 0.757 | 0.147 | 0.318 | 0.653 |
+
+เกณฑ์ประเมิน: Silhouette [4], Davies-Bouldin [5], Calinski-Harabasz [6], Adjusted Rand Index [7], NMI และ Purity
 
 **สรุป:** k = 2 มี silhouette สูงกว่า แต่ไม่ตรงกับระดับงาน (ARI 0.147) เพราะรวม Mid เข้ากับ Entry หรือ Senior ส่วน k = 3 จับ Entry และ Senior ได้ถูก 100% และมี purity 85.3%
 
@@ -128,7 +130,7 @@ py -3.10 -m venv .venv
 
 ### 3. Dataset
 
-วางไฟล์ `education_career_success.csv` ไว้ที่ `data/education_career_success.csv`
+ดาวน์โหลดไฟล์ `education_career_success.csv` จาก [Kaggle](https://www.kaggle.com/datasets/adilshamim8/education-and-career-success) แล้ววางไว้ที่ `data/education_career_success.csv`
 
 ### 4. Run
 
@@ -139,3 +141,21 @@ py -3.10 -m venv .venv
 ## Summary
 
 K-Means จัดนักศึกษา 400 คนเป็น 3 กลุ่มตามระดับความสำเร็จด้านอาชีพ: Entry, Mid และ Senior/Mid ผลงานสูง กลุ่ม Entry และ Senior แยกได้ถูกต้อง 100% แต่ Mid 70 คนที่มีผลลัพธ์ใกล้เคียง Senior ถูกจัดรวมกับ Senior ได้ ARI 0.558 และ purity 85.3% Feature สัมพันธ์กันสูง ข้อมูลจึงเรียงตัวอยู่บนแกนเดียว การเพิ่ม k เป็น 4 แยก Mid ได้ละเอียดขึ้น ส่วนการปรับพารามิเตอร์ของอัลกอริทึมไม่เปลี่ยนผล
+
+## References
+
+[1] adilshamim8. (n.d.). *Education & Career Success* [Data set]. Kaggle. https://www.kaggle.com/datasets/adilshamim8/education-and-career-success
+
+[2] Lloyd, S. P. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory, 28*(2), pp. 129–137.
+
+[3] Arthur, D., & Vassilvitskii, S. (2007). k-means++: The advantages of careful seeding. In *Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)*, pp. 1027–1035.
+
+[4] Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, pp. 53–65.
+
+[5] Davies, D. L., & Bouldin, D. W. (1979). A cluster separation measure. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-1*(2), pp. 224–227.
+
+[6] Caliński, T., & Harabasz, J. (1974). A dendrite method for cluster analysis. *Communications in Statistics, 3*(1), pp. 1–27.
+
+[7] Hubert, L., & Arabie, P. (1985). Comparing partitions. *Journal of Classification, 2*(2), pp. 193–218.
+
+[8] Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, pp. 2825–2830.
