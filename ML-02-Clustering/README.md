@@ -6,7 +6,7 @@
 
 | รายการ | ค่า |
 | --- | --- |
-| Dataset | [Education & Career Success (Kaggle)](https://www.kaggle.com/datasets/adilshamim8/education-and-career-success) [1], ไฟล์ `education_career_success.csv` |
+| Dataset | [Education & Career Success (Kaggle)](https://www.kaggle.com/datasets/adilshamim8/education-and-career-success)|
 | ขนาด | 400 นักศึกษา, 19 คอลัมน์, ไม่มีค่าว่าง, ไม่มีแถวซ้ำ |
 | ตัวแปรเฉลย (ใช้เทียบผลเท่านั้น) | `Current_Job_Level`: Mid 261, Entry 80, Senior 59 |
 | ตัดออก | `Student_ID` (ตัวระบุ), `Entrepreneurship` (ค่า "No" ทั้ง 400 แถว) |
