@@ -1,0 +1,15 @@
+feature,n_outlier,percent
+Age,0,0.0
+High_School_GPA,0,0.0
+SAT_Score,0,0.0
+University_GPA,0,0.0
+Internships_Completed,10,2.5
+Projects_Completed,0,0.0
+Certifications,60,15.0
+Soft_Skills_Score,0,0.0
+Networking_Score,0,0.0
+Job_Offers,0,0.0
+Starting_Salary,0,0.0
+Career_Satisfaction,0,0.0
+Years_to_Promotion,0,0.0
+Work_Life_Balance,1,0.25

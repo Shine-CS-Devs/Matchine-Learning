@@ -1,0 +1,4 @@
+cluster,size,pct_Entry,pct_Mid,pct_Senior,pct_Female,top3_fields
+0,80,1.0,0.0,0.0,0.212,"Arts(32), Psychology(23), Business(17)"
+1,191,0.0,1.0,0.0,0.529,"Law(40), Engineering(38), Business(36)"
+2,129,0.0,0.543,0.457,0.636,"Computer Science(45), Medicine(31), Engineering(20)"
